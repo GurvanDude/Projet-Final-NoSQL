@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Les dix films ayant reçu le plus de notes dans MovieLens.">
+    <title>Palmarès — MAG Movies</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="top_films">
+    <header class="site-header">
+        <a class="brand" href="/home/" aria-label="MAG Movies, accueil"><img src="/assets/mag-movies-logo.png" alt="MAG Movies"></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr-only">Ouvrir le menu</span></button>
+        <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+            <a data-nav="home" href="/home/">Accueil</a><a data-nav="top_films" href="/top_films/">Palmarès</a><a data-nav="user_genres" href="/user_genres/">Mes genres</a><a data-nav="top_genre" href="/top_genre/">Par genre</a>
+        </nav>
+        <p class="archive-mark">Archives<br><strong>MovieLens</strong></p>
+    </header>
+    <main>
+        <section class="page-hero compact-hero">
+            <div><p class="overline">Question n<sup>o</sup> 01</p><h1>Le choix<br><em>du public.</em></h1></div>
+            <p>Quels sont les dix films qui ont reçu le plus de notes ?</p>
+        </section>
+        <section class="results-section">
+            <div class="results-heading"><div><p class="overline">Le palmarès</p><h2>Les plus commentés</h2></div><p class="live-label"><i></i> Données MovieLens</p></div>
+            <div id="most-rated-results" class="ranking-list" aria-live="polite"><div class="loading-state"><span class="loader"></span><p>Ouverture des archives…</p></div></div>
+        </section>
+    </main>
+    <footer class="site-footer"><img src="/assets/mag-movies-logo.png" alt="MAG Movies"><p>Le verdict appartient au public.</p><small>Projet MovieLens · IPSSI · <span data-year></span></small></footer>
+    <script src="/app.js"></script>
+</body>
+</html>

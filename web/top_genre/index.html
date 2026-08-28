@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Les dix films les mieux notés pour chaque genre dans MovieLens.">
+    <title>Par genre — MAG Movies</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="top_genre">
+    <header class="site-header">
+        <a class="brand" href="/home/" aria-label="MAG Movies, accueil"><img src="/assets/mag-movies-logo.png" alt="MAG Movies"></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr-only">Ouvrir le menu</span></button>
+        <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+            <a data-nav="home" href="/home/">Accueil</a><a data-nav="top_films" href="/top_films/">Palmarès</a><a data-nav="user_genres" href="/user_genres/">Mes genres</a><a data-nav="top_genre" href="/top_genre/">Par genre</a>
+        </nav>
+        <p class="archive-mark">Archives<br><strong>MovieLens</strong></p>
+    </header>
+    <main>
+        <section class="page-hero compact-hero">
+            <div><p class="overline">Question n<sup>o</sup> 03</p><h1>Le meilleur<br><em>par genre.</em></h1></div>
+            <p>Quels sont les dix films les mieux notés dans chaque genre, parmi ceux ayant reçu au moins 20 notes ?</p>
+        </section>
+        <section class="genre-selector-section">
+            <div><p class="overline">Choisissez une collection</p><h2>Quel genre<br>vous attire ?</h2></div>
+            <form id="genre-form" class="genre-select-form">
+                <label for="genre-select">Genre cinématographique</label>
+                <div><select id="genre-select" name="genre"><option value="">Sélectionnez un genre</option></select><button type="submit">Consulter le Top 10 →</button></div>
+                <p class="form-hint" id="genre-form-message" role="status">Seuls les films ayant reçu au moins vingt notes sont retenus.</p>
+            </form>
+        </section>
+        <section id="genre-results-section" class="results-section is-hidden" aria-live="polite">
+            <div class="results-heading"><div><p class="overline">Sélection officielle</p><h2 id="selected-genre-title">Top 10</h2></div><p class="minimum-badge">20+ <span>notes minimum</span></p></div>
+            <div id="genre-results" class="ranking-list"></div>
+        </section>
+    </main>
+    <footer class="site-footer"><img src="/assets/mag-movies-logo.png" alt="MAG Movies"><p>Une collection pour chaque humeur.</p><small>Projet MovieLens · IPSSI · <span data-year></span></small></footer>
+    <script src="/app.js"></script>
+</body>
+</html>

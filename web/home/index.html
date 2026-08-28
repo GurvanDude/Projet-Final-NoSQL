@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="MAG Movies — les archives du cinéma révélées par les données MovieLens.">
+    <title>Accueil — MAG Movies</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="home">
+    <header class="site-header">
+        <a class="brand" href="/home/" aria-label="MAG Movies, accueil"><img src="/assets/mag-movies-logo.png" alt="MAG Movies"></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr-only">Ouvrir le menu</span></button>
+        <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+            <a data-nav="home" href="/home/">Accueil</a>
+            <a data-nav="top_films" href="/top_films/">Palmarès</a>
+            <a data-nav="user_genres" href="/user_genres/">Mes genres</a>
+            <a data-nav="top_genre" href="/top_genre/">Par genre</a>
+        </nav>
+        <p class="archive-mark">Archives<br><strong>MovieLens</strong></p>
+    </header>
+
+    <main>
+        <section class="home-hero">
+            <div class="hero-copy reveal">
+                <p class="overline">La cinémathèque du 7<sup>e</sup> art</p>
+                <h1>Les films passent.<br><em>Les émotions restent.</em></h1>
+                <p class="hero-lead">Explorez près de 10 000 films à travers les choix et les notes de centaines de cinéphiles.</p>
+                <a class="button button-primary" href="#explorer">Ouvrir les archives <span>↓</span></a>
+            </div>
+            <div class="archive-visual reveal" aria-hidden="true">
+                <div class="archive-box box-back"><span>COLLECTION</span><strong>9 742</strong></div>
+                <div class="archive-box box-front"><span>BOBINE N<sup>o</sup></span><strong>MM–26</strong></div>
+                <div class="reel-illustration"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="film-ribbon"></div>
+            </div>
+        </section>
+
+        <section class="catalogue-strip" aria-label="Chiffres du catalogue">
+            <p><strong>9 742</strong><span>films répertoriés</span></p>
+            <p><strong>100 836</strong><span>notes analysées</span></p>
+            <p><strong>610</strong><span>cinéphiles</span></p>
+        </section>
+
+        <section class="service-section" id="explorer">
+            <div class="section-intro reveal">
+                <p class="overline">Trois chemins dans les archives</p>
+                <h2>Que voulez-vous<br>découvrir ?</h2>
+                <p>Chaque salle répond à une question précise grâce aux données MovieLens.</p>
+            </div>
+
+            <div class="service-grid">
+                <article class="service-card reveal">
+                    <p class="card-number">01</p>
+                    <div class="card-symbol bars-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                    <p class="card-kicker">Le choix du public</p>
+                    <h3>Les films les plus commentés</h3>
+                    <p>Découvrez les dix œuvres ayant rassemblé le plus grand nombre de notes.</p>
+                    <a href="/top_films/">Voir le palmarès <span>→</span></a>
+                </article>
+
+                <article class="service-card reveal">
+                    <p class="card-number">02</p>
+                    <div class="card-symbol profile-symbol" aria-hidden="true"><i></i></div>
+                    <p class="card-kicker">Votre portrait cinéma</p>
+                    <h3>Vos genres préférés</h3>
+                    <p>Saisissez un identifiant pour révéler les genres les mieux notés par ce spectateur.</p>
+                    <a href="/user_genres/">Découvrir mes genres <span>→</span></a>
+                </article>
+
+                <article class="service-card reveal">
+                    <p class="card-number">03</p>
+                    <div class="card-symbol star-symbol" aria-hidden="true">★</div>
+                    <p class="card-kicker">La sélection par genre</p>
+                    <h3>Le meilleur de chaque genre</h3>
+                    <p>Consultez les dix films les mieux notés parmi ceux ayant reçu au moins vingt avis.</p>
+                    <a href="/top_genre/">Explorer par genre <span>→</span></a>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <img src="/assets/mag-movies-logo.png" alt="MAG Movies">
+        <p>Les grands films ne vieillissent jamais.</p>
+        <small>Projet MovieLens · IPSSI · <span data-year></span></small>
+    </footer>
+    <script src="/app.js"></script>
+</body>
+</html>

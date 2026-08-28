@@ -197,6 +197,56 @@ db.ratings.findOne(
 
 Les deux collections possèdent seulement l'index automatique `_id_`. Les index utiles seront ajoutés plus tard après une mesure avec `explain("executionStats")`.
 
+## Index et optimisation
+ 
+Les trois pipelines sont mesurés avec `explain("executionStats")`. Le script utilisé se trouve dans `rapport/explain.js`.
+ 
+Copier le script dans le conteneur, puis l'exécuter une première fois avant de créer les index.
+ 
+```bash
+docker cp rapport/explain.js movielens-mongo:/tmp/explain.js
+ 
+docker exec movielens-mongo sh -c 'mongosh -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin "$MONGO_DB" --quiet /tmp/explain.js'
+```
+ 
+Les résultats obtenus avant les index sont les suivants.
+ 
+| Pipeline | Parcours | Documents examinés | Clés examinées | Temps |
+| --- | --- | ---: | ---: | ---: |
+| Films ayant reçu le plus de notes | `COLLSCAN` | 100 836 | 0 | 159 ms |
+| Genres préférés de l'utilisateur 1 | `COLLSCAN` | 100 836 | 0 | 422 ms |
+| Films du genre Comedy | `COLLSCAN` | 100 836 | 0 | 3 404 ms |
+ 
+![Résultat de explain avant les index](rapport/captures/explain-avant.png)
+ 
+Deux index sont ensuite créés avec le script `rapport/indexes.js`.
+ 
+```bash
+docker cp rapport/indexes.js movielens-mongo:/tmp/indexes.js
+ 
+docker exec movielens-mongo sh -c 'mongosh -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin "$MONGO_DB" --quiet /tmp/indexes.js'
+```
+ 
+L'index `movieId_1` de la collection `movies` accélère les `$lookup` et empêche la création de deux films avec le même `movieId`.
+ 
+L'index `userId_1` de la collection `ratings` accélère le `$match` utilisé pour chercher les genres préférés d'un utilisateur.
+ 
+Le même script `rapport/explain.js` est exécuté une seconde fois. Les résultats obtenus après les index sont les suivants.
+ 
+| Pipeline | Parcours | Documents examinés | Clés examinées | Temps |
+| --- | --- | ---: | ---: | ---: |
+| Films ayant reçu le plus de notes | `COLLSCAN` | 100 836 | 0 | 74 ms |
+| Genres préférés de l'utilisateur 1 | `IXSCAN` | 232 | 232 | 4 ms |
+| Films du genre Comedy | `COLLSCAN` | 100 836 | 0 | 91 ms |
+ 
+![Résultat de explain après les index](rapport/captures/explain-apres.png)
+ 
+La deuxième requête profite directement de `userId_1`. Elle examine seulement les 232 notes de l'utilisateur 1 au lieu des 100 836 notes de la collection.
+ 
+Les première et troisième requêtes gardent un `COLLSCAN`, car leur `$group` doit lire toutes les notes. Leur `$lookup` utilise maintenant `movieId_1` pour retrouver les films plus rapidement.
+ 
+Le temps peut changer légèrement entre deux exécutions. Les nombres de documents et de clés examinés permettent de vérifier plus précisément l'utilisation des index.
+ 
 ## Sécurité
 
 MongoDB utilise un compte administrateur et un compte applicatif limité à la base `movielens`. Les mots de passe sont placés dans `.env`, qui est ignoré par Git. Le fichier `.env.example` contient seulement des valeurs d'exemple.

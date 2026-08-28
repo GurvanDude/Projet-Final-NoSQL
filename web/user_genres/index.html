@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Découvrez les genres préférés d’un utilisateur MovieLens.">
+    <title>Mes genres — MAG Movies</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body data-page="user_genres">
+    <header class="site-header">
+        <a class="brand" href="/home/" aria-label="MAG Movies, accueil"><img src="/assets/mag-movies-logo.png" alt="MAG Movies"></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span class="sr-only">Ouvrir le menu</span></button>
+        <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
+            <a data-nav="home" href="/home/">Accueil</a><a data-nav="top_films" href="/top_films/">Palmarès</a><a data-nav="user_genres" href="/user_genres/">Mes genres</a><a data-nav="top_genre" href="/top_genre/">Par genre</a>
+        </nav>
+        <p class="archive-mark">Archives<br><strong>MovieLens</strong></p>
+    </header>
+    <main>
+        <section class="page-hero compact-hero">
+            <div><p class="overline">Question n<sup>o</sup> 02</p><h1>Votre portrait<br><em>de cinéphile.</em></h1></div>
+            <p>Quels sont les genres préférés d’un utilisateur selon les notes qu’il a attribuées ?</p>
+        </section>
+        <section class="profile-search">
+            <div class="search-copy"><p class="overline">Fiche spectateur</p><h2>Entrez dans<br>les archives</h2><p>Les identifiants du jeu de données sont compris entre 1 et 610.</p></div>
+            <form id="user-form" class="archive-form">
+                <label for="user-id">Identifiant utilisateur</label>
+                <div><span>N<sup>o</sup></span><input id="user-id" name="userId" type="number" min="1" max="610" required placeholder="42"><button type="submit">Révéler mon profil →</button></div>
+                <p class="form-hint" id="user-form-message" role="status">Saisissez un numéro de 1 à 610.</p>
+            </form>
+        </section>
+        <section id="genre-profile" class="genre-profile is-hidden" aria-live="polite">
+            <div class="results-heading"><div><p class="overline">Résultat</p><h2>Genres préférés</h2></div><p class="spectator-stamp">Spectateur <strong id="spectator-id"></strong></p></div>
+            <div id="genre-bars" class="genre-bars"></div>
+        </section>
+    </main>
+    <footer class="site-footer"><img src="/assets/mag-movies-logo.png" alt="MAG Movies"><p>À chaque spectateur son cinéma.</p><small>Projet MovieLens · IPSSI · <span data-year></span></small></footer>
+    <script src="/app.js"></script>
+</body>
+</html>
