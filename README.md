@@ -124,9 +124,40 @@ Vérifier l'API.
 curl http://localhost:8000/health
 ```
 
-## Route disponible
+## Routes de l'API
+
+La documentation interactive de FastAPI est disponible sur `http://localhost:8000/docs`.
+
+### Routes REST
 
 `GET /health` vérifie la connexion à MongoDB.
+
+`GET /movies` retourne la liste des films. Le paramètre `limit` permet de limiter le nombre de résultats.
+
+`GET /movies/{movieId}` retourne un film à partir de son identifiant.
+
+`POST /movies` ajoute un film.
+
+`PUT /movies/{movieId}` modifie le titre ou les genres d'un film.
+
+`DELETE /movies/{movieId}` supprime un film.
+
+### Routes d'agrégation
+
+`GET /agg/most-rated` retourne les dix films qui ont reçu le plus de notes.
+
+`GET /agg/users/{userId}/favorite-genres` retourne les genres préférés d'un utilisateur selon la moyenne de ses notes.
+
+`GET /agg/top-by-genre/{genre}` retourne les dix films les mieux notés du genre demandé parmi ceux qui ont reçu au moins 20 notes.
+
+Exemples de requêtes.
+
+```bash
+curl http://localhost:8000/movies?limit=5
+curl http://localhost:8000/agg/most-rated
+curl http://localhost:8000/agg/users/1/favorite-genres
+curl http://localhost:8000/agg/top-by-genre/Comedy
+```
 
 ## Premiers find
 
