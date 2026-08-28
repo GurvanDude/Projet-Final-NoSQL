@@ -20,6 +20,23 @@ https://files.grouplens.org/datasets/movielens/ml-latest-small.zip
 
 Le jeu contient 9 742 films et 100 836 notes données par 610 utilisateurs.
 
+## Modélisation des collections
+
+```mermaid
+flowchart LR
+    ratings["ratings<br/>userId : int<br/>movieId : int<br/>rating : double<br/>timestamp : int"]
+    movies["movies<br/>movieId : int<br/>title : string<br/>genres : tableau"]
+    ratings -->|"référence movieId"| movies
+```
+
+La collection `movies` contient un document par film. Les genres sont imbriqués dans le film sous forme de tableau, car ils sont peu nombreux et toujours utilisés avec le film.
+
+La collection `ratings` contient les notes séparément. Une note possède le `movieId` du film concerné. Les notes ne sont pas imbriquées dans `movies`, car un film peut recevoir beaucoup de notes et ce nombre peut continuer à augmenter.
+
+La relation est donc une référence entre `ratings.movieId` et `movies.movieId`. Elle pourra être utilisée avec `$lookup`.
+
+Il n'y a pas de collection `users`, car le dataset ne fournit aucune information sur les utilisateurs en dehors de leur identifiant.
+
 ## Architecture
 
 Le front sera réalisé en HTML et JavaScript.
@@ -32,27 +49,122 @@ MongoDB utilise l'authentification et un utilisateur applicatif limité à la ba
 
 ## Installation
 
-Depuis PowerShell, copier le fichier d'environnement.
+Depuis Git Bash ou un terminal Linux, copier le fichier d'environnement.
 
-```powershell
-Copy-Item .env.example .env
+```bash
+cp .env.example .env
 ```
 
 Modifier ensuite les mots de passe dans `.env`, puis démarrer les conteneurs.
 
-```powershell
+```bash
 docker compose up -d --build
+```
+
+Télécharger et extraire le dataset.
+
+```bash
+mkdir -p data
+curl -L -o data/ml-latest-small.zip \
+  https://files.grouplens.org/datasets/movielens/ml-latest-small.zip
+unzip -o data/ml-latest-small.zip -d data
+```
+
+Copier les deux fichiers CSV dans le conteneur.
+
+```bash
+docker cp data/ml-latest-small/movies.csv movielens-mongo:/tmp/movies.csv
+docker cp data/ml-latest-small/ratings.csv movielens-mongo:/tmp/ratings.csv
+```
+
+Importer les deux collections. Le conteneur récupère directement les identifiants définis dans `.env`.
+
+```bash
+docker exec movielens-mongo sh -c 'mongoimport -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --db "$MONGO_DB" --collection movies --drop --type csv --headerline --file /tmp/movies.csv'
+
+docker exec movielens-mongo sh -c 'mongoimport -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin --db "$MONGO_DB" --collection ratings --drop --type csv --headerline --file /tmp/ratings.csv'
+```
+
+Ouvrir `mongosh`.
+
+```bash
+docker exec -it movielens-mongo sh -c 'mongosh -u "$MONGO_INITDB_ROOT_USERNAME" -p "$MONGO_INITDB_ROOT_PASSWORD" --authenticationDatabase admin "$MONGO_DB"'
+```
+
+Transformer les genres en tableau, puis vérifier les volumes.
+
+```javascript
+db.movies.updateMany(
+  { genres: { $type: "string" } },
+  [
+    {
+      $set: {
+        genres: { $split: ["$genres", "|"] }
+      }
+    }
+  ]
+)
+
+db.movies.countDocuments({})
+db.ratings.countDocuments({})
+db.ratings.distinct("userId").length
+```
+
+Le résultat exact obtenu est le suivant.
+
+```text
+movies: 9742
+ratings: 100836
+users: 610
 ```
 
 Vérifier l'API.
 
-```powershell
-Invoke-RestMethod http://localhost:8000/health
+```bash
+curl http://localhost:8000/health
 ```
 
 ## Route disponible
 
 `GET /health` vérifie la connexion à MongoDB.
+
+## Premiers find
+
+```javascript
+db.movies.findOne({ movieId: 1 }, { _id: 0 })
+```
+
+```javascript
+{
+  movieId: 1,
+  title: "Toy Story (1995)",
+  genres: [
+    "Adventure",
+    "Animation",
+    "Children",
+    "Comedy",
+    "Fantasy"
+  ]
+}
+```
+
+```javascript
+db.ratings.findOne(
+  { userId: 1, movieId: 1 },
+  { _id: 0 }
+)
+```
+
+```javascript
+{
+  userId: 1,
+  movieId: 1,
+  rating: 4,
+  timestamp: 964982703
+}
+```
+
+Les deux collections possèdent seulement l'index automatique `_id_`. Les index utiles seront ajoutés plus tard après une mesure avec `explain("executionStats")`.
 
 ## Sécurité
 
